@@ -3,5 +3,6 @@ uvicorn
 playwright
 sqlalchemy
 psycopg[binary]
+asyncpg
 python-dotenv
 pydantic
