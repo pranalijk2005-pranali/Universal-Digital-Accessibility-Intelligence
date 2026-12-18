@@ -1,0 +1,24 @@
+name: Accessibility Audit Gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run accessibility check
+        env:
+          A11Y_API_URL: ${{ vars.A11Y_API_URL }}
+          A11Y_API_KEY: ${{ secrets.A11Y_API_KEY }}
+        run: |
+          python cli/audit_cli.py --url "https://example.com" --min-score 80
