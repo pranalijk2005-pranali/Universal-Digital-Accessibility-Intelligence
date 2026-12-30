@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ShieldCheck,
   Search,
@@ -13,6 +13,8 @@ import {
   Lightbulb,
   Copy,
   Check,
+  History,
+  X,
 } from 'lucide-react';
 import './App.css';
 import { ComplianceAndHistory } from './components/ComplianceAndHistory';
@@ -72,6 +74,20 @@ export default function App() {
   const [copiedIssueId, setCopiedIssueId] = useState<string | null>(null);
   const [scanCount, setScanCount] = useState(0);
   const [latestScanId, setLatestScanId] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+
+  useEffect(() => {
+    if (!historyOpen) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setHistoryOpen(false);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [historyOpen]);
 
   async function handleScanSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -182,7 +198,19 @@ export default function App() {
               <p>WCAG 2.2 AA Persona Auditing Platform</p>
             </div>
           </div>
-          <span className="standard-badge">WCAG 2.2 AA • ISO/IEC 40500</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <button
+              type="button"
+              onClick={() => setHistoryOpen(true)}
+              aria-expanded={historyOpen}
+              aria-controls="history-drawer"
+              className="export-btn"
+            >
+              <History size={16} aria-hidden="true" />
+              <span>History{scanCount > 0 ? ` (${scanCount})` : ''}</span>
+            </button>
+            <span className="standard-badge">WCAG 2.2 AA • ISO/IEC 40500</span>
+          </div>
         </div>
       </header>
 
@@ -453,14 +481,69 @@ export default function App() {
             </section>
           </section>
         )}
-
-        <section className="card" aria-label="Compliance and Scan History">
-          <ComplianceAndHistory
-            refreshTrigger={scanCount}
-            selectedScanId={latestScanId}
-          />
-        </section>
       </main>
+
+      {historyOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 50,
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+        >
+          <div
+            onClick={() => setHistoryOpen(false)}
+            aria-hidden="true"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              backgroundColor: 'rgba(15, 23, 42, 0.5)',
+            }}
+          />
+          <aside
+            id="history-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Compliance and Scan History"
+            style={{
+              position: 'relative',
+              zIndex: 10,
+              width: 'min(540px, 100vw)',
+              height: '100%',
+              backgroundColor: '#ffffff',
+              overflowY: 'auto',
+              padding: '1.25rem',
+              boxShadow: '-12px 0 32px rgba(15, 23, 42, 0.18)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: '1rem',
+              }}
+            >
+              <h2 style={{ margin: 0, fontSize: '1.1rem' }}>Compliance & Scan History</h2>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(false)}
+                className="export-btn"
+                aria-label="Close history drawer"
+              >
+                <X size={16} aria-hidden="true" />
+                <span>Close</span>
+              </button>
+            </div>
+            <ComplianceAndHistory
+              refreshTrigger={scanCount}
+              selectedScanId={latestScanId}
+            />
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
