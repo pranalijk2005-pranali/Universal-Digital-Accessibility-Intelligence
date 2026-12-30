@@ -76,7 +76,10 @@ export default function App() {
   const [scanCount, setScanCount] = useState(0);
   const [latestScanId, setLatestScanId] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+<<<<<<< HEAD
   const [legalDoc, setLegalDoc] = useState<LegalDocKey | null>(null);
+=======
+>>>>>>> 129ae4f252eb20aa2671a624af4da49f65ff7046
 
   useEffect(() => {
     if (!historyOpen) return;
@@ -546,6 +549,7 @@ export default function App() {
           </aside>
         </div>
       )}
+<<<<<<< HEAD
 
       <footer
         style={{
@@ -591,6 +595,8 @@ export default function App() {
       </footer>
 
       <LegalModal docKey={legalDoc} onClose={() => setLegalDoc(null)} />
+=======
+>>>>>>> 129ae4f252eb20aa2671a624af4da49f65ff7046
     </div>
   );
 }
