@@ -1,0 +1,12 @@
+Third-Party Open-Source Notices
+Universal Digital Accessibility Intelligence (US-Pro)
+
+This project includes the following open-source software:
+- FastAPI (MIT License)
+- SQLAlchemy (MIT License)
+- Playwright (Apache-2.0 License)
+- React (MIT License)
+- Vite (MIT License)
+- Lucide Icons (ISC License)
+
+All respective copyright notices and license terms remain with their original authors.
