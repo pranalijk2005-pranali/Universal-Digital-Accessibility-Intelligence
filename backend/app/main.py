@@ -20,6 +20,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auditor import run_persona_audit
+from app.billing import enforce_scan_quota
+from app.billing_routes import router as billing_router
 from app.db import Base, engine, get_db
 from app.models import AccessibilityIssue, Scan
 
@@ -81,6 +83,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(billing_router)
+
 
 class ScanRequest(BaseModel):
     url: HttpUrl
@@ -116,6 +120,7 @@ async def create_and_run_scan(
     request: Request,
     db: AsyncSession = Depends(get_db),
     _: None = Depends(verify_api_key),
+    plan: str = Depends(enforce_scan_quota),
 ):
     check_rate_limit(request)
     target = str(payload.url)
@@ -152,7 +157,12 @@ async def create_and_run_scan(
         error_msg = f"{type(exc).__name__}: {exc}".strip(": ")
         raise HTTPException(status_code=400, detail=error_msg or repr(exc))
 
-    return {"scan_id": str(scan.id), "status": scan.status, "overall_score": scan.overall_score}
+    return {
+        "scan_id": str(scan.id),
+        "status": scan.status,
+        "overall_score": scan.overall_score,
+        "plan": plan,
+    }
 
 
 STANDARDS_MAP = {
