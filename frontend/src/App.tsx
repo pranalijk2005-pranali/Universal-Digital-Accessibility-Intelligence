@@ -19,6 +19,7 @@ import {
 import './App.css';
 import { ComplianceAndHistory } from './components/ComplianceAndHistory';
 import { LegalModal, type LegalDocKey } from './components/LegalModal';
+import { PricingModal } from './components/PricingModal';
 
 interface AccessibilityIssue {
   id: string;
@@ -77,6 +78,7 @@ export default function App() {
   const [latestScanId, setLatestScanId] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [legalDoc, setLegalDoc] = useState<LegalDocKey | null>(null);
+  const [pricingOpen, setPricingOpen] = useState(false);
 
   useEffect(() => {
     if (!historyOpen) return;
@@ -201,6 +203,13 @@ export default function App() {
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <button
+              type="button"
+              onClick={() => setPricingOpen(true)}
+              className="export-btn"
+            >
+              <span>Pricing</span>
+            </button>
             <button
               type="button"
               onClick={() => setHistoryOpen(true)}
@@ -591,6 +600,14 @@ export default function App() {
       </footer>
 
       <LegalModal docKey={legalDoc} onClose={() => setLegalDoc(null)} />
+      <PricingModal
+        open={pricingOpen}
+        onClose={() => setPricingOpen(false)}
+        onSelectFree={() => {
+          setPricingOpen(false);
+          document.getElementById('target-url-input')?.focus();
+        }}
+      />
     </div>
   );
 }
