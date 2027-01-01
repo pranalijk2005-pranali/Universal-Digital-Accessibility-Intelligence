@@ -76,10 +76,7 @@ export default function App() {
   const [scanCount, setScanCount] = useState(0);
   const [latestScanId, setLatestScanId] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
-<<<<<<< HEAD
   const [legalDoc, setLegalDoc] = useState<LegalDocKey | null>(null);
-=======
->>>>>>> 129ae4f252eb20aa2671a624af4da49f65ff7046
 
   useEffect(() => {
     if (!historyOpen) return;
@@ -549,6 +546,51 @@ export default function App() {
           </aside>
         </div>
       )}
+
+      <footer
+        style={{
+          marginTop: '2rem',
+          padding: '1.25rem',
+          borderTop: '1px solid #e2e8f0',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '0.75rem',
+          fontSize: '0.85rem',
+          color: '#475569',
+        }}
+      >
+        <span>© 2026 Pranali Mahadev Gade • Universal Digital Accessibility Intelligence</span>
+        <nav aria-label="Legal links" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+          {(['license', 'privacy', 'terms', 'refund'] as LegalDocKey[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setLegalDoc(key)}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                color: '#2563eb',
+                cursor: 'pointer',
+                fontSize: '0.85rem',
+                textDecoration: 'underline',
+              }}
+            >
+              {key === 'license'
+                ? 'License'
+                : key === 'privacy'
+                ? 'Privacy Policy'
+                : key === 'terms'
+                ? 'Terms'
+                : 'Refund Policy'}
+            </button>
+          ))}
+        </nav>
+      </footer>
+
+      <LegalModal docKey={legalDoc} onClose={() => setLegalDoc(null)} />
     </div>
   );
 }
