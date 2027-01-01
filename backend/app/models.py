@@ -4,7 +4,8 @@ from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 from app.db import Base
-
+from datetime import datetime, timezone
+from sqlalchemy import Boolean, Column, DateTime, String
 
 class Scan(Base):
     __tablename__ = "scans"
@@ -28,3 +29,14 @@ class AccessibilityIssue(Base):
     selector: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
     suggested_fix: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class ApiKey(Base):
+    __tablename__ = "api_keys"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    key = Column(String, unique=True, index=True, nullable=False)
+    email = Column(String, nullable=False)
+    plan = Column(String, nullable=False, default="pro")
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
